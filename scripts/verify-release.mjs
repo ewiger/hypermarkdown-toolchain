@@ -7,7 +7,8 @@
 // it contains exactly the files the layout promises for its platform, its
 // embedded manifest agrees with toolchain.json, and — for the archive matching
 // the host — every extracted binary actually runs: d2 renders, hql runs a
-// cell, hmd-lsp answers a client, and merman-cli draws a Mermaid diagram. Both
+// cell, hmd-lsp answers a client, merman-cli draws a Mermaid diagram, and len
+// checks a module. Both
 // workflows call this, so there is one definition of "a good release" rather
 // than a copy in each.
 
@@ -198,6 +199,48 @@ EXERCISE["merman-cli"] = (binary, expectedVersion) => {
   check(!svg.includes("<script"), "merman-cli wrote a script element into the SVG");
   // A site build and an editor must agree on a drawing, byte for byte.
   check(draw(source) === svg, "merman-cli drew the same source differently the second time");
+  return version;
+};
+
+EXERCISE.len = (binary, expectedVersion, dir) => {
+  const version = execFileSync(binary, ["--version"], { encoding: "utf8" }).trim();
+  check(
+    version === `len ${expectedVersion}`,
+    `len --version reported ${JSON.stringify(version)}, expected "len ${expectedVersion}"`,
+  );
+  // `len --envelope json check <file>`: one JSON document for the run. The
+  // module declares a relation with a form of its own and states one fact in
+  // that form, so a passing check proves the parser, the resolver and the
+  // elaborator all ran.
+  const source = [
+    "module family",
+    "",
+    "type Person",
+    "const Ada, Byron: Person",
+    "",
+    "rel parent(x: Person, y: Person) {",
+    "    form of: x is a parent of y",
+    "}",
+    "fact Byron is a parent of Ada",
+    "",
+  ].join("\n");
+  writeFileSync(join(dir, "family.len"), source);
+  const envelope = JSON.parse(
+    execFileSync(binary, ["--envelope", "json", "check", "family.len"], {
+      cwd: dir,
+      encoding: "utf8",
+      timeout: 30_000,
+    }),
+  );
+  const file = envelope.files?.[0];
+  check(
+    envelope.status === "ok" && file?.module === "family" && file?.diagnostics?.length === 0,
+    `checking a module through \`len check\` answered ${JSON.stringify(envelope)}`,
+  );
+  check(
+    file?.elaborated?.facts?.[0] === "parent(Byron, Ada)",
+    `len read the fact as ${JSON.stringify(file?.elaborated?.facts)}`,
+  );
   return version;
 };
 
