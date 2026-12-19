@@ -5,6 +5,26 @@ immutable.
 
 ## [Unreleased]
 
+## [0.8.0] — 2026-12-19
+
+### Added
+
+- **`len` 0.3.0**, the program of the LEN language (`ewiger/len` `v0.3.0`), in
+  all five archives as `bin/len`, or `bin/len.exe` on Windows, with its
+  licence at `licenses/len/LICENSE`. It checks LEN modules and evaluates the
+  `len#eval` cells of cards. `d2` 0.9.0, `hql` 0.8.0, `hmd-lsp` 0.1.0 and
+  `merman-cli` 0.11.0 are unchanged.
+- The release check starts `len` on each platform. It checks a module that
+  declares a relation with a form of its own and states one fact in that
+  form, and reads the fact back from the JSON envelope.
+
+### Changed
+
+- An archive is about 1.5 MiB larger than a 0.7.0 archive.
+- The Linux builds of `len` need glibc 2.39 or later, which Ubuntu 24.04 has.
+  Debian 12 and Ubuntu 22.04 do not, so `len` does not start there, and the
+  other four programs are not affected.
+
 ## [0.7.0] — 2026-11-25
 
 ### Added

@@ -49,7 +49,7 @@ jobs:
 
   # One runner per published platform. The point of the matrix is the host-only
   # half of verify-release.mjs: on its own platform it extracts every binary and
-  # runs it — d2 renders a diagram, hql runs a cell — which is the only check that
+  # runs it — d2 renders a diagram, hql runs a cell, len checks a module — which is the only check that
   # proves the archive contains working binaries and not merely the right-looking
   # bytes.
   verify:

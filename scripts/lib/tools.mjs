@@ -2,7 +2,7 @@
 // verifier so the two cannot disagree about a layout.
 //
 // A tool appears in a platform's archive exactly when toolchain.json pins an
-// asset for that platform. d2, hmd-lsp and merman-cli publish all five; hql
+// asset for that platform. d2, hmd-lsp, len and merman-cli publish all five; hql
 // publishes four, and the Linux ARM64 archive simply carries no hql — a
 // consumer falls back to PATH there.
 

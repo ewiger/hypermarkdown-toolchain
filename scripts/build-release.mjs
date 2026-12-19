@@ -3,8 +3,8 @@
 //
 //   node scripts/build-release.mjs [--platform <id>]... [--out dist]
 //
-// Downloads the pinned upstream assets of every tool — d2, hql, hmd-lsp and
-// merman-cli — verifies them twice over, and repacks them into one archive per
+// Downloads the pinned upstream assets of every tool — d2, hql, hmd-lsp,
+// merman-cli and len — verifies them twice over, and repacks them into one archive per
 // platform with a stable internal layout. Output is
 // byte-reproducible: given the same toolchain.json, two runs produce identical
 // archives and an identical SHA256SUMS.
@@ -45,8 +45,8 @@ function parseArgs(argv) {
 }
 
 /**
- * The entries of an upstream archive, whichever format upstream chose. d2 and
- * hql publish a gzipped tarball for every platform; hmd-lsp and merman-cli
+ * The entries of an upstream archive, whichever format upstream chose. d2, hql
+ * and len publish a gzipped tarball for every platform; hmd-lsp and merman-cli
  * publish a zip for Windows; merman-cli publishes an xz tarball for the rest.
  * A zip entry carries no type, so one is given here: a name ending in `/` is a
  * directory and everything else is a file, which is all the search below needs
@@ -95,7 +95,7 @@ function findNamed(entries, fileName, what) {
 }
 
 function findLicense(entries, spec) {
-  // d2 is MPL-2.0, and hql and hmd-lsp are MIT under their own copyright
+  // d2 is MPL-2.0, and hql, hmd-lsp and len are MIT under their own copyright
   // lines, so redistributing a binary means shipping upstream's licence text
   // alongside it. merman-cli is offered under MIT or Apache-2.0 and names each
   // text in its own file, so its pin says which one travels: `licenseFile`.
@@ -182,7 +182,7 @@ async function buildPlatform(manifest, platform, outDir) {
 
 /**
  * The digests upstream itself publishes for a tool's assets: one `SHA256SUMS`
- * for the release (d2), or a `<asset>.sha256` beside each asset (hql).
+ * for the release (d2), or a `<asset>.sha256` beside each asset (hql, len).
  */
 async function upstreamSums(spec, platforms) {
   const { repo, tag } = spec.upstream;
